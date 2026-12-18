@@ -40,7 +40,7 @@ Reproduce a rich, single-line **status bar** at the bottom of every Claude Code 
 > Copy `statusline.cjs` into your Claude Code config dir (`~/.claude/`, or a custom `CLAUDE_CONFIG_DIR`), add the `statusLine` key from `settings.example.json` pointing at it, and restart. See the setup guide for details.
 
 ### 📝 [`claude-code-md-preview/`](./claude-code-md-preview/)
-A Claude Code **hook** that opens every Markdown file the agent writes as a rendered page in your browser when its turn ends — GitHub styling, tables, Mermaid, and working TOC links. A worked example of splitting work between `PostToolUse` (record) and `Stop` (act). Verified on Windows only.
+A Claude Code **hook** that opens every Markdown file the agent writes as a rendered page in your browser when its turn ends — GitHub styling, tables, Mermaid, a resizable contents sidebar, and light/dark themes. A worked example of splitting work between `PostToolUse` (record) and `Stop` (act). Verified on Windows only.
 
 - **[`claude-code-md-preview/README.md`](./claude-code-md-preview/README.md)** — start here: what each folder is for, what you will learn, and a quick start.
 - **[`docs/design.md`](./claude-code-md-preview/docs/design.md)** — the full write-up: design decisions, architecture, the hook stdin contract, `file://` constraints, security, verification, pitfalls, and known limits.

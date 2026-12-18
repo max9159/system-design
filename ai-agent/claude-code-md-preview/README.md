@@ -1,6 +1,6 @@
 <!-- omit in toc -->
 # Claude Code Markdown Preview Hook
-> After the agent writes or edits a `.md` file with Write or Edit, this hook renders it to HTML at the end of the turn and opens it in your default browser. This folder holds the write-up, the script, and the settings templates you need to install it.
+> After the agent writes or edits a `.md` file with Write or Edit, this hook renders it to HTML at the end of the turn and opens it in your default browser, with a contents sidebar, light and dark themes, and other reading aids. This folder holds the write-up, the script, and the settings templates you need to install it.
 
 <!-- omit in toc -->
 ## 📋 Table of Contents
@@ -9,7 +9,7 @@
 - [What you will learn](#what-you-will-learn)
 - [Quick start](#quick-start)
 
-![The preview page rendering the test fixture](./docs/images/preview.png)
+![The preview page showing docs/design.md, with the contents sidebar on the left and the toolbar on the right](./docs/images/preview.png)
 
 ## What each folder is for
 
@@ -34,6 +34,7 @@ The hook is small, but building it runs into several problems that are common wh
 | Putting untrusted content into HTML | Escaping JSON inside `<script>`, DOMPurify, and Mermaid's `strict` mode | [§9](./docs/design.md#9-security) |
 | Loading libraries from a CDN safely | Pinned versions, SRI hashes, and a readable fallback when the CDN can't be reached | [§10](./docs/design.md#10-front-end-libraries-cdn) |
 | Opening a file from Node on Windows | Quoting for `start ""`, `windowsVerbatimArguments`, and detached child processes | [§7.4](./docs/design.md#74-opening-the-browser-windows-details) |
+| Reading aids without a framework | A contents sidebar that tracks the current section and can be resized, a theme switch that also redraws diagrams, and settings saved in `localStorage` | [§8.4](./docs/design.md#84-page-controls) |
 | Verifying a hook | Piping stdin, dumping the DOM from a headless browser, and listing what was not tested | [§12](./docs/design.md#12-verification-and-test-results) |
 
 Before you start, you should be able to edit `settings.json` and read basic Node.js.
