@@ -15,6 +15,7 @@
     - [Claude Code Dynamic Workflows](#claude-code-dynamic-workflows)
     - [Loop Engineering](#loop-engineering)
     - [Claude Code Custom Status Line](#claude-code-custom-status-line)
+    - [Claude Code Markdown Preview Hook](#claude-code-markdown-preview-hook)
   - [Architecture Diagrams](#architecture-diagrams)
     - [Popular Product System Designs](#popular-product-system-designs)
     - [🏗️ CI/CD \& DevOps](#️-cicd--devops)
@@ -64,7 +65,8 @@ system-design/
 ├── ai-agent/              # AI agent designs and runnable artifacts
 │   ├── claude-code-workflows/ # Claude Code dynamic-workflows write-up + workflow scripts
 │   ├── loop-engineering/  # Bounded gate-and-loop-back in a gated SDLC workflow
-│   └── claude-code-statusline/ # Claude Code custom status-line setup guide + script
+│   ├── claude-code-statusline/ # Claude Code custom status-line setup guide + script
+│   └── claude-code-md-preview/ # Claude Code hook that previews agent-written Markdown in the browser
 ├── architecture/          # System architecture diagrams
 │   ├── ai-integration/   # AI integration and LLM proxy designs
 │   ├── eCommerceWebSite/ # E-commerce system designs
@@ -95,6 +97,9 @@ e.g.
   ```
   my-project | feat/my-branch │ Fable 5 │  ━━━━━━┄┄┄┄ 63% │  5h:88% │  7d:15% │  $1.23
   ```
+
+### Claude Code Markdown Preview Hook
+- **[Claude Code Markdown Preview Hook](./ai-agent/claude-code-md-preview/)** - A worked example of Claude Code hooks: `PostToolUse` records each Markdown file the agent writes, and `Stop` renders them once per turn and opens them in the browser. Covers design trade-offs, `file://` constraints, sanitizing, and verification, with the full script, settings templates, and a test fixture.
 
 ## Architecture Diagrams
 

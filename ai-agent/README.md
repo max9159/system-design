@@ -9,6 +9,7 @@
   - [🧩 `claude-code-workflows/`](#-claude-code-workflows)
   - [🔁 `loop-engineering/`](#-loop-engineering)
   - [📊 `claude-code-statusline/`](#-claude-code-statusline)
+  - [📝 `claude-code-md-preview/`](#-claude-code-md-preview)
 
 ## Contents
 
@@ -37,3 +38,14 @@ Reproduce a rich, single-line **status bar** at the bottom of every Claude Code 
 - **[`settings.windows.example.json`](./claude-code-statusline/settings.windows.example.json)** / **[`settings.macos-linux.example.json`](./claude-code-statusline/settings.macos-linux.example.json)** — the minimal `statusLine` setting to merge into your config dir's `settings.json`, one per OS.
 
 > Copy `statusline.cjs` into your Claude Code config dir (`~/.claude/`, or a custom `CLAUDE_CONFIG_DIR`), add the `statusLine` key from `settings.example.json` pointing at it, and restart. See the setup guide for details.
+
+### 📝 [`claude-code-md-preview/`](./claude-code-md-preview/)
+A Claude Code **hook** that opens every Markdown file the agent writes as a rendered page in your browser when its turn ends — GitHub styling, tables, Mermaid, and working TOC links. A worked example of splitting work between `PostToolUse` (record) and `Stop` (act). Verified on Windows only.
+
+- **[`claude-code-md-preview/README.md`](./claude-code-md-preview/README.md)** — start here: what each folder is for, what you will learn, and a quick start.
+- **[`docs/design.md`](./claude-code-md-preview/docs/design.md)** — the full write-up: design decisions, architecture, the hook stdin contract, `file://` constraints, security, verification, pitfalls, and known limits.
+- **[`claude-settings/`](./claude-code-md-preview/claude-settings/)** — the `hooks` block to merge into your config dir's `settings.json`, one template per OS.
+- **[`scripts/md-preview.cjs`](./claude-code-md-preview/scripts/md-preview.cjs)** — the runnable hook script: one file, Node.js only, no `npm install`. The preview page loads pinned libraries from jsDelivr with SRI.
+- **[`scripts/fixtures/`](./claude-code-md-preview/scripts/fixtures/)** — a test document for checking rendering and sanitization.
+
+> Copy `scripts/md-preview.cjs` into `<config-dir>/hooks/md-preview/`, merge the `hooks` block, and restart. Don't point the hook at this repo: the script derives the config dir from its own location.

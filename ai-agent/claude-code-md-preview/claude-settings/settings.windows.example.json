@@ -1,0 +1,27 @@
+{
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Write|Edit|MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"C:/Users/<you>/.claude/hooks/md-preview/md-preview.cjs\" record",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"C:/Users/<you>/.claude/hooks/md-preview/md-preview.cjs\" open",
+            "timeout": 30
+          }
+        ]
+      }
+    ]
+  }
+}
